@@ -1,0 +1,22 @@
+{
+  "name": "uniqueid-chat-mern",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MERN Stack real-time chat application using 5-digit unique IDs without sharing contact numbers",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install --include=dev",
+    "dev": "concurrently -n API,WEB -c cyan,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "start": "concurrently -n API,WEB -c cyan,green \"npm --prefix server start\" \"npm --prefix client run preview\"",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "render:build": "npm --prefix client install --include=dev && npm --prefix client run build && npm --prefix server install",
+    "render:start": "npm --prefix server start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
